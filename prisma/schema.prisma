@@ -1,0 +1,144 @@
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "postgresql"
+    url      = env("DATABASE_URL")
+}
+
+model Client {
+    id        String   @id @default(cuid())
+    name      String
+    email     String   @unique
+    phone     String?
+    company   String?
+    address   String?
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    projects Project[]
+}
+
+model Project {
+    id          String        @id @default(cuid())
+    title       String
+    description String?
+    startDate   DateTime?
+    deadline    DateTime?
+    status      ProjectStatus @default(PLANNING)
+    budget      Float?
+    domainUrl   String?
+    techStack   String[]
+    priority    Priority      @default(MEDIUM)
+    createdAt   DateTime      @default(now())
+    updatedAt   DateTime      @updatedAt
+
+    clientId String
+    client   Client @relation(fields: [clientId], references: [id])
+
+    todos          Todo[]
+    fixedPayments  FixedPayment[]
+    paymentHistory PaymentHistory[]
+}
+
+model Todo {
+    id             String       @id @default(cuid())
+    title          String
+    description    String?
+    category       TodoCategory
+    priority       Priority     @default(MEDIUM)
+    status         TodoStatus   @default(BACKLOG)
+    estimatedHours Float?
+    actualHours    Float?
+    assignee       String?
+    parentTodoId   String?
+    dependencies   String[]
+    dueDate        DateTime?
+    tags           String[]
+    complexity     Complexity   @default(MEDIUM)
+    createdAt      DateTime     @default(now())
+    updatedAt      DateTime     @updatedAt
+
+    projectId String
+    project   Project @relation(fields: [projectId], references: [id])
+
+    parentTodo Todo?  @relation("TodoHierarchy", fields: [parentTodoId], references: [id])
+    subTodos   Todo[] @relation("TodoHierarchy")
+}
+
+model PaymentHistory {
+    id            String   @id @default(cuid())
+    amount        Float
+    paymentDate   DateTime
+    method        String
+    transactionId String?
+    notes         String?
+    invoiceNumber String?
+    createdAt     DateTime @default(now())
+
+    projectId      String
+    project        Project       @relation(fields: [projectId], references: [id])
+    FixedPayment   FixedPayment? @relation(fields: [fixedPaymentId], references: [id])
+    fixedPaymentId String?
+}
+
+model FixedPayment {
+    id           String        @id @default(cuid())
+    amount       Float
+    currency     String        @default("USD")
+    paymentTerms String?
+    dueDate      DateTime
+    status       PaymentStatus @default(PENDING)
+    createdAt    DateTime      @default(now())
+    updatedAt    DateTime      @updatedAt
+
+    projectId String
+    project   Project @relation(fields: [projectId], references: [id])
+
+    paymentHistories PaymentHistory[] // ✅ Add this if needed
+}
+
+enum ProjectStatus {
+    PLANNING
+    ACTIVE
+    ON_HOLD
+    COMPLETED
+}
+
+enum TodoStatus {
+    BACKLOG
+    TODO
+    IN_PROGRESS
+    REVIEW
+    TESTING
+    DONE
+}
+
+enum TodoCategory {
+    DEVELOPMENT
+    DESIGN
+    CONTENT
+    TESTING
+    DEPLOYMENT
+    CLIENT
+}
+
+enum Priority {
+    LOW
+    MEDIUM
+    HIGH
+    URGENT
+}
+
+enum Complexity {
+    SIMPLE
+    MEDIUM
+    COMPLEX
+}
+
+enum PaymentStatus {
+    PENDING
+    PARTIAL
+    PAID
+}
