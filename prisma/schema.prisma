@@ -3,12 +3,12 @@ generator client {
 }
 
 datasource db {
-    provider = "postgresql"
+    provider = "mongodb"
     url      = env("DATABASE_URL")
 }
 
 model Client {
-    id        String   @id @default(cuid())
+    id        String   @id @default(auto()) @map("_id") @db.ObjectId
     name      String
     email     String   @unique
     phone     String?
@@ -21,7 +21,7 @@ model Client {
 }
 
 model Project {
-    id          String        @id @default(cuid())
+    id          String        @id @default(auto()) @map("_id") @db.ObjectId
     title       String
     description String?
     startDate   DateTime?
@@ -34,7 +34,7 @@ model Project {
     createdAt   DateTime      @default(now())
     updatedAt   DateTime      @updatedAt
 
-    clientId String
+    clientId String @db.ObjectId
     client   Client @relation(fields: [clientId], references: [id])
 
     todos          Todo[]
@@ -43,7 +43,7 @@ model Project {
 }
 
 model Todo {
-    id             String       @id @default(cuid())
+    id             String       @id @default(auto()) @map("_id") @db.ObjectId
     title          String
     description    String?
     category       TodoCategory
@@ -52,7 +52,7 @@ model Todo {
     estimatedHours Float?
     actualHours    Float?
     assignee       String?
-    parentTodoId   String?
+    parentTodoId   String?      @db.ObjectId
     dependencies   String[]
     dueDate        DateTime?
     tags           String[]
@@ -60,15 +60,15 @@ model Todo {
     createdAt      DateTime     @default(now())
     updatedAt      DateTime     @updatedAt
 
-    projectId String
+    projectId String  @db.ObjectId
     project   Project @relation(fields: [projectId], references: [id])
 
-    parentTodo Todo?  @relation("TodoHierarchy", fields: [parentTodoId], references: [id])
+    parentTodo Todo?  @relation("TodoHierarchy", fields: [parentTodoId], references: [id], onDelete: NoAction, onUpdate: NoAction)
     subTodos   Todo[] @relation("TodoHierarchy")
 }
 
 model PaymentHistory {
-    id            String   @id @default(cuid())
+    id            String   @id @default(auto()) @map("_id") @db.ObjectId
     amount        Float
     paymentDate   DateTime
     method        String
@@ -77,14 +77,14 @@ model PaymentHistory {
     invoiceNumber String?
     createdAt     DateTime @default(now())
 
-    projectId      String
+    projectId      String        @db.ObjectId
     project        Project       @relation(fields: [projectId], references: [id])
     FixedPayment   FixedPayment? @relation(fields: [fixedPaymentId], references: [id])
-    fixedPaymentId String?
+    fixedPaymentId String?       @db.ObjectId
 }
 
 model FixedPayment {
-    id           String        @id @default(cuid())
+    id           String        @id @default(auto()) @map("_id") @db.ObjectId
     amount       Float
     currency     String        @default("USD")
     paymentTerms String?
@@ -93,10 +93,10 @@ model FixedPayment {
     createdAt    DateTime      @default(now())
     updatedAt    DateTime      @updatedAt
 
-    projectId String
+    projectId String  @db.ObjectId
     project   Project @relation(fields: [projectId], references: [id])
 
-    paymentHistories PaymentHistory[] // ✅ Add this if needed
+    paymentHistories PaymentHistory[]
 }
 
 enum ProjectStatus {
