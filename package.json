@@ -5,10 +5,10 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
-    "postinstall": "prisma generate",
+    "postinstall": "prisma generate && prisma db push",
     "start": "next start",
     "lint": "next lint",
-  "vercel-build": "prisma generate && prisma db push && next build"
+    "vercel-build": "prisma generate && prisma db push && next build"
   },
   "dependencies": {
     "@hello-pangea/dnd": "^18.0.1",
