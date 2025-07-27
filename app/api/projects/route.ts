@@ -9,7 +9,7 @@ export async function GET(request: Request) {
     const limit = searchParams.get('limit')
     const orderBy = searchParams.get('orderBy') || 'createdAt'
     
-    const where: any = {}
+    const where: Record<string, any> = {}
     
     if (search) {
       where.OR = [

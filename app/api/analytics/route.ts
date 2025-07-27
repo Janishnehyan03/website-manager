@@ -8,8 +8,8 @@ export async function GET(request: Request) {
 
     // Calculate date ranges
     const now = new Date();
-    let startDate = new Date();
-    let previousStartDate = new Date();
+    const startDate = new Date();
+    const previousStartDate = new Date();
 
     switch (period) {
       case "7d":

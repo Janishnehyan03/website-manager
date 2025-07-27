@@ -74,7 +74,7 @@ export function EditPaymentDialog({ open, onOpenChange, payment }: EditPaymentDi
         status: payment.status,
       })
     }
-  }, [open, payment])
+  }, [open, payment, form])
 
   const { data: projects } = useQuery({
     queryKey: ['projects'],

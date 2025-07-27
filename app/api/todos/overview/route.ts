@@ -43,7 +43,7 @@ export async function GET() {
       totalActive,
       overdue,
     });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: "Failed to fetch todo overview" },
       { status: 500 }

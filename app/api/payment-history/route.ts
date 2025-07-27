@@ -37,7 +37,7 @@ export async function POST(request: Request) {
 
       await prisma.fixedPayment.update({
         where: { id: body.fixedPaymentId },
-        data: { status: newStatus as any }
+        data: { status: newStatus as 'PAID' | 'PENDING' | 'PARTIAL' }
       })
     }
 

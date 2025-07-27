@@ -7,7 +7,7 @@ export async function GET(request: Request) {
     const search = searchParams.get('search')
     const status = searchParams.get('status')
     
-    const where: any = {}
+    const where: Record<string, unknown> = {}
     
     if (search) {
       where.OR = [

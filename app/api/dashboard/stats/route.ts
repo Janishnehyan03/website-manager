@@ -32,7 +32,7 @@ export async function GET() {
       pendingTodos,
       monthlyRevenue: monthlyRevenue._sum.amount || 0,
     });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: "Failed to fetch dashboard stats" },
       { status: 500 }

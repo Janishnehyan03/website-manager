@@ -1,13 +1,13 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/db'
+import { Prisma } from '@prisma/client'
 
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url)
     const search = searchParams.get('search')
-    
-    const where: any = {}
-    
+    const where: Prisma.ClientWhereInput = {}
+
     if (search) {
       where.OR = [
         { name: { contains: search, mode: 'insensitive' } },

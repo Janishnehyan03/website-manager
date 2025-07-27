@@ -1,17 +1,14 @@
 import { prisma } from "@/lib/db";
 import { NextResponse } from "next/server";
 
-export async function PATCH(
-  request: Request,
-  { params }: { params: { id: string } }
-) {
-  console.log("Updating todo with params:", params);
+export async function PATCH(req: Request, context: any) {
+  const { params } = context;
   try {
-    const body = await request.json();
+    const body = await req.json();
     const { id } = params;
 
     const todo = await prisma.todo.update({
-      where: { id },
+      where: { id: id.toString() },
       data: {
         ...body,
         tags: body.tags || [],
@@ -26,7 +23,7 @@ export async function PATCH(
       },
     });
 
-    return NextResponse.json(todo);
+    return NextResponse.json(todo, { status: 200 });
   } catch (error) {
     return NextResponse.json(
       { error: "Failed to update todo" },
@@ -35,19 +32,16 @@ export async function PATCH(
   }
 }
 
-export async function DELETE(
-  request: Request,
-  { params }: { params: { id: string } }
-) {
-  console.log("Deleting todo with params:", params);
+export async function DELETE(req: Request, context: any) {
+  const { params } = context;
   try {
     const { id } = params;
 
     const todo = await prisma.todo.delete({
-      where: { id },
+      where: { id: id.toString() },
     });
 
-    return NextResponse.json(todo);
+    return NextResponse.json(todo, { status: 200 });
   } catch (error) {
     return NextResponse.json(
       { error: "Failed to delete todo" },

@@ -93,7 +93,7 @@ export function EditClientDialog({ open, onOpenChange, client }: EditClientDialo
         <DialogHeader>
           <DialogTitle>Edit Client</DialogTitle>
           <DialogDescription>
-            Update the client's contact information and details.
+            Update the client &apos;s contact information and details.
           </DialogDescription>
         </DialogHeader>
         

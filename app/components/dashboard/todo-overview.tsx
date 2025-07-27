@@ -37,7 +37,7 @@ export function TodoOverview() {
                 <CardHeader className="pb-0 pt-5 px-6">
                     <CardTitle className="flex items-center gap-2 text-indigo-900 text-base font-semibold">
                         <CheckSquare className="h-5 w-5 text-indigo-600" />
-                        Today's Tasks
+                        Today&apos;s Tasks
                     </CardTitle>
                 </CardHeader>
                 <CardContent className="p-6 pt-2">
