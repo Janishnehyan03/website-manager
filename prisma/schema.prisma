@@ -48,7 +48,7 @@ model Todo {
   description    String?
   category       TodoCategory
   priority       Priority     @default(MEDIUM)
-  status         TodoStatus   @default(BACKLOG)
+  status         TodoStatus   @default(TODO)
   estimatedHours Float?
   actualHours    Float?
   assignee       String?
@@ -60,12 +60,19 @@ model Todo {
   createdAt      DateTime     @default(now())
   updatedAt      DateTime     @updatedAt
 
-  projectId String
-  project   Project @relation(fields: [projectId], references: [id])
+  // ✅ New fields for media
+  imageUrls      String[]     @default([]) // Multiple images
+  videoUrls      String[]     @default([]) // Multiple Cloudinary video URLs
 
-  parentTodo Todo?  @relation("TodoHierarchy", fields: [parentTodoId], references: [id])
-  subTodos   Todo[] @relation("TodoHierarchy")
+  // Project relation
+  projectId      String
+  project        Project      @relation(fields: [projectId], references: [id])
+
+  // Todo hierarchy
+  parentTodo     Todo?        @relation("TodoHierarchy", fields: [parentTodoId], references: [id])
+  subTodos       Todo[]       @relation("TodoHierarchy")
 }
+
 
 model PaymentHistory {
   id            String   @id @default(uuid()) @map("_id")

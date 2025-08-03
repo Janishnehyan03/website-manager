@@ -13,12 +13,7 @@ import { EditTodoDialog } from "./edit-todo-dialog";
 import { DeleteTodoDialog } from "./delete-todo-dialog";
 
 const columns = [
-  {
-    id: "BACKLOG",
-    title: "Backlog",
-    color: "from-gray-200 to-gray-100",
-    border: "border-gray-200",
-  },
+
   {
     id: "TODO",
     title: "To Do",
@@ -31,18 +26,7 @@ const columns = [
     color: "from-yellow-100 to-yellow-50",
     border: "border-yellow-200",
   },
-  {
-    id: "REVIEW",
-    title: "Review",
-    color: "from-purple-100 to-purple-50",
-    border: "border-purple-200",
-  },
-  {
-    id: "TESTING",
-    title: "Testing",
-    color: "from-orange-100 to-yellow-50",
-    border: "border-orange-200",
-  },
+ 
   {
     id: "DONE",
     title: "Done",

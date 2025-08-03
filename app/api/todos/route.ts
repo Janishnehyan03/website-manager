@@ -33,14 +33,32 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+
+  if (!request.body) {
+    return NextResponse.json(
+      { error: "No request body found" },
+      { status: 400 }
+    );
+  }
+
   try {
     const body = await request.json();
 
+    const {
+      imageUrls = [],  // default to empty array
+      videoUrls = [],  // default to empty array
+      tags = [],
+      dependencies = [],
+      ...rest
+    } = body;
+
     const todo = await prisma.todo.create({
       data: {
-        ...body,
-        tags: body.tags || [],
-        dependencies: body.dependencies || [],
+        ...rest,
+        tags,
+        dependencies,
+        imageUrls,
+        videoUrls,
       },
       include: {
         project: {
@@ -53,10 +71,12 @@ export async function POST(request: Request) {
 
     return NextResponse.json(todo);
   } catch (error) {
+    console.error("Error creating todo:", error);
     return NextResponse.json(
       { error: "Failed to create todo" },
       { status: 500 }
     );
   }
 }
+
 
