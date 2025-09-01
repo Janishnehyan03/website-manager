@@ -30,6 +30,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/app/components/ui/select";
+import { ArrowRight, IndianRupee, Loader2 } from "lucide-react";
+
+// fetch USD to INR rate
+async function fetchUsdToInr() {
+  // You can use a free currency API endpoint or your own backend proxy
+  const res = await fetch("https://api.exchangerate.host/latest?base=USD&symbols=INR");
+  const data = await res.json();
+  return data.rates.INR || null;
+}
 
 const paymentSchema = z.object({
   projectId: z.string().min(1, "Project is required"),
@@ -77,6 +86,18 @@ export function CreatePaymentDialog({
     enabled: !projectId,
   });
 
+  // Fetch USD to INR rate when needed
+  const currency = form.watch("currency");
+  const amount = form.watch("amount");
+  const showUsdToInr = currency === "USD" && amount > 0;
+
+  const { data: usdToInr, isFetching: isUsdToInrLoading } = useQuery({
+    queryKey: ["usd-inr-rate"],
+    queryFn: fetchUsdToInr,
+    enabled: showUsdToInr,
+    staleTime: 60 * 60 * 1000, // 1 hour
+  });
+
   const createPaymentMutation = useMutation({
     mutationFn: async (data: z.infer<typeof paymentSchema>) => {
       const response = await fetch("/api/payments", {
@@ -108,6 +129,16 @@ export function CreatePaymentDialog({
       setTimeout(() => amountInputRef.current?.focus(), 200);
     }
   }, [open]);
+
+  // Calculate INR value
+  let inrValue = null;
+  if (showUsdToInr && usdToInr) {
+    inrValue = (amount * usdToInr).toLocaleString("en-IN", {
+      style: "currency",
+      currency: "INR",
+      maximumFractionDigits: 2,
+    });
+  }
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -188,6 +219,25 @@ export function CreatePaymentDialog({
                         }
                       />
                     </FormControl>
+                    {/* Live USD to INR conversion */}
+                    {showUsdToInr && (
+                      <div className="text-xs text-gray-500 flex items-center mt-1">
+                        <ArrowRight className="mr-1 h-4 w-4 text-green-500" />
+                        {isUsdToInrLoading ? (
+                          <>
+                            <Loader2 className="animate-spin mr-1 h-3 w-3" />
+                            Fetching INR value...
+                          </>
+                        ) : inrValue ? (
+                          <>
+                            <IndianRupee className="inline-block mr-1 h-4 w-4 text-green-600" />
+                            <span>≈ {inrValue} (live)</span>
+                          </>
+                        ) : (
+                          <span>Unable to fetch INR rate</span>
+                        )}
+                      </div>
+                    )}
                     <FormMessage />
                   </FormItem>
                 )}

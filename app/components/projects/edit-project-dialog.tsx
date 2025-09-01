@@ -145,6 +145,7 @@ export function EditProjectDialog({
 
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+            {/* Project Title */}
             <FormField
               control={form.control}
               name="title"
@@ -159,6 +160,7 @@ export function EditProjectDialog({
               )}
             />
 
+            {/* Description */}
             <FormField
               control={form.control}
               name="description"
@@ -177,6 +179,7 @@ export function EditProjectDialog({
               )}
             />
 
+            {/* Client */}
             <FormField
               control={form.control}
               name="clientId"
@@ -203,6 +206,7 @@ export function EditProjectDialog({
               )}
             />
 
+            {/* Dates */}
             <div className="grid grid-cols-2 gap-4">
               <FormField
                 control={form.control}
@@ -233,6 +237,7 @@ export function EditProjectDialog({
               />
             </div>
 
+            {/* Budget + Domain */}
             <div className="grid grid-cols-2 gap-4">
               <FormField
                 control={form.control}
@@ -277,6 +282,7 @@ export function EditProjectDialog({
               />
             </div>
 
+            {/* Tech Stack */}
             <FormField
               control={form.control}
               name="techStack"
@@ -294,6 +300,7 @@ export function EditProjectDialog({
               )}
             />
 
+            {/* Priority + Status */}
             <div className="grid grid-cols-2 gap-4">
               <FormField
                 control={form.control}
@@ -304,7 +311,7 @@ export function EditProjectDialog({
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue />
+                          <SelectValue placeholder="Select priority" />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
@@ -328,7 +335,7 @@ export function EditProjectDialog({
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue />
+                          <SelectValue placeholder="Select status" />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
@@ -344,6 +351,7 @@ export function EditProjectDialog({
               />
             </div>
 
+            {/* Footer */}
             <DialogFooter>
               <Button
                 type="button"
